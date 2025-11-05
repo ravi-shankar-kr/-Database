@@ -19,11 +19,32 @@ const userSchema = new mongoose.Schema({
 
 const User = mongoose.model("User", userSchema);
 
-// const user1 = new User({
-    // name: "Ravi",
-    // email: "rk@gmail.com",
-    // age: 22
-// });
+User.findOne({age: {$gt: 20}})
+    .then((res) => {
+        console.log(res);
+        
+    })
+    .catch((err) =>{
+
+        console.log(err);
+        
+    })
+
+const user1 = new User({
+    name: "Ravi",
+    email: "rk@gmail.com",
+    age: 22
+});
+
+User.updateOne({name: "Ravi"}, {age: 34})
+    .then((res) => {
+        console.log(res);
+        
+    })
+    .catch((err) =>{
+        console.log(err);
+        
+    })
 // 
 // const user2 = new User({
     // name: "Shivam",
@@ -31,7 +52,7 @@ const User = mongoose.model("User", userSchema);
     // age: 25
 // })
 // 
-// user1.save();
+user1.save();
 // user2
     // .save()
         // .then((res) => {
@@ -43,11 +64,11 @@ const User = mongoose.model("User", userSchema);
         // })
 
 
-User.insertMany([
-    {name: "Rahul Kumar",email: "ravi@example.com",age: 22},
-    {  name: "Priya Sharma",  email: "priya@example.com",  age: 25},
-    {  name: "Aman Verma",  email: "aman@example.com",  age: 20}
-]).then((res) => {
-    console.log(res);
-    
-})
+// User.insertMany([
+    // {name: "Rahul Kumar",email: "ravi@example.com",age: 22},
+    // {  name: "Priya Sharma",  email: "priya@example.com",  age: 25},
+    // {  name: "Aman Verma",  email: "aman@example.com",  age: 20}
+// ]).then((res) => {
+    // console.log(res);
+    // 
+// })
