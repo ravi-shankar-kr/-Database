@@ -36,23 +36,27 @@ const user1 = new User({
     age: 22
 });
 
-User.updateOne({name: "Ravi"}, {age: 34})
+User.deleteMany({age: 25})
     .then((res) => {
         console.log(res);
         
     })
     .catch((err) =>{
         console.log(err);
+    });   
+   
         
-    })
 // 
+
 // const user2 = new User({
     // name: "Shivam",
     // email: "sh@gmail.com",
     // age: 25
 // })
-// 
-user1.save();
+
+
+
+// user1.save();
 // user2
     // .save()
         // .then((res) => {
